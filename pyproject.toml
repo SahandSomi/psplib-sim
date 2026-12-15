@@ -45,9 +45,10 @@ dev = ["pytest>=7", "ruff>=0.5", "build>=1.0", "twine>=5"]
 [project.scripts]
 psplib-sim = "psplib_sim.cli:main"
 
-# [project.urls]  -- fill in once the repository exists
-# Homepage = "https://github.com/<owner>/psplib-sim"
-# Issues = "https://github.com/<owner>/psplib-sim/issues"
+[project.urls]
+Homepage = "https://github.com/SahandSomi/psplib-sim"
+Issues = "https://github.com/SahandSomi/psplib-sim/issues"
+Changelog = "https://github.com/SahandSomi/psplib-sim/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/psplib_sim"]
