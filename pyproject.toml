@@ -1,0 +1,93 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "psplib-sim"
+version = "0.1.0"
+description = "Fast discrete-event simulation engine and RL environment for PSPLIB RCPSP and MRCPSP instances."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Sahand Somi" }]
+keywords = [
+    "scheduling",
+    "project scheduling",
+    "RCPSP",
+    "MRCPSP",
+    "PSPLIB",
+    "reinforcement learning",
+    "simulation",
+    "operations research",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+dependencies = ["numpy>=1.24", "numba>=0.59"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.5"]
+dev = ["pytest>=7", "ruff>=0.5", "build>=1.0", "twine>=5"]
+
+[project.scripts]
+psplib-sim = "psplib_sim.cli:main"
+
+# [project.urls]  -- fill in once the repository exists
+# Homepage = "https://github.com/<owner>/psplib-sim"
+# Issues = "https://github.com/<owner>/psplib-sim/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/psplib_sim"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/psplib_sim",
+    "tests",
+    "examples",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "pyproject.toml",
+]
+exclude = ["**/__pycache__", "**/*.nbi", "**/*.nbc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "data: needs downloaded PSPLIB data (skipped when it is missing)",
+    "slow: long-running test",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "RUF"]
+ignore = [
+    "E741",   # short loop variable names like `l` are idiomatic in kernels
+    "RUF059", # unused names when unpacking Gym-style step() tuples are fine
+    "RUF001", # unicode in strings/docstrings is intentional
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+# numba kernels use the legacy np.random API (the one numba supports)
+"src/psplib_sim/_kernels/*" = ["NPY002"]

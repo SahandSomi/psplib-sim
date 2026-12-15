@@ -1,0 +1,25 @@
+# PSPLIB data is downloaded, never committed
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.nbi
+*.nbc
+*.egg-info/
+.venv/
+venv/
+
+# Build / test
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

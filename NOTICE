@@ -1,0 +1,13 @@
+psplib-sim
+Copyright 2026 Sahand Somi
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+PSPLIB data is not included in this distribution. Instances and benchmark
+solutions are downloaded on request from the Project Scheduling Problem Library
+(PSPLIB), https://www.om-db.wi.tum.de/psplib/ , described in:
+
+  R. Kolisch and A. Sprecher (1997). PSPLIB - A project scheduling problem
+  library. European Journal of Operational Research 96(1), 205-216.
+
+Please follow the PSPLIB terms of use and cite it when you publish results.
